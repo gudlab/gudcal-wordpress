@@ -1,0 +1,48 @@
+# Copyright (C) 2026 GudLab
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: GudCal 1.0.0\n"
+"Report-Msgid-Bugs-To: https://www.gudcal.com\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-29T00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: manual\n"
+"X-Domain: gudcal\n"
+
+msgid "GudCal"
+msgstr ""
+
+msgid "Book a meeting"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Default username"
+msgstr ""
+
+msgid "API key"
+msgstr ""
+
+msgid "Test connection"
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "GudCal upcoming bookings"
+msgstr ""
+
+msgid "No upcoming bookings."
+msgstr ""
+
+msgid "GudCal Booking"
+msgstr ""
