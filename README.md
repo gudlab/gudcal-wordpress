@@ -6,7 +6,9 @@ Requires WordPress 6.3+ and PHP 7.4+.
 
 ## Licence
 
-The plugin header and `readme.txt` say **GPLv2 or later**, which wordpress.org requires. This repository also keeps the original **MIT** `LICENSE` file. MIT is GPL-compatible; you may use the plugin under either licence. See `PUBLISHING.md` if you submit to the plugin directory.
+The plugin is **GPLv2 or later**. That is what the plugin header, `readme.txt`, and `license.txt` say.
+
+This GitHub repository also keeps an **MIT** `LICENSE` file (MIT is GPL-compatible). `./bin/build-zip` puts `license.txt` (GPL) in the installable zip and leaves the MIT file out, so wordpress.org review sees one licence.
 
 ## Features
 

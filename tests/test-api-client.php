@@ -131,4 +131,45 @@ class Test_GudCal_API_Client extends GudCal_Test_Case {
 		$this->assertSame( 'gck_••••••••wxyz', GudCal_Options::mask_api_key( 'gck_12345678wxyz' ) );
 		$this->assertSame( '', GudCal_Options::mask_api_key( '' ) );
 	}
+
+	public function test_successful_get_tracks_transient_key() {
+		$this->queue_response( array( 'username' => 'tim' ) );
+		$client = new GudCal_API_Client( 'gck_x' );
+		$client->get_me();
+		$keys = GudCal_Options::get_transient_keys();
+		$this->assertNotEmpty( $keys );
+		$this->assertStringContainsString( md5( 'gck_x' ), $keys[0] );
+		$this->assertArrayHasKey( $keys[0], $this->transients );
+	}
+
+	public function test_flush_cache_deletes_tracked_transient() {
+		$this->queue_response( array( 'username' => 'tim' ) );
+		$client = new GudCal_API_Client( 'gck_x' );
+		$client->get_me();
+		$this->assertNotEmpty( $this->transients );
+		GudCal_API_Client::flush_cache( 'gck_x' );
+		$this->assertEmpty( $this->transients );
+		$this->assertSame( array(), GudCal_Options::get_transient_keys() );
+	}
+
+	public function test_uninstall_file_has_no_direct_sql() {
+		$src = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
+		$this->assertIsString( $src );
+		$this->assertStringNotContainsString( '$wpdb', $src );
+		$this->assertStringContainsString( 'GudCal_Options::delete_all', $src );
+	}
+
+	public function test_delete_all_clears_options_and_transients() {
+		$this->queue_response( array( 'username' => 'tim' ) );
+		GudCal_Options::set_username( 'jane' );
+		GudCal_Options::set_api_key( 'gck_x' );
+		$client = new GudCal_API_Client( 'gck_x' );
+		$client->get_me();
+		$this->assertNotEmpty( $this->transients );
+		GudCal_Options::delete_all();
+		$this->assertEmpty( $this->transients );
+		$this->assertSame( '', GudCal_Options::get_username() );
+		$this->assertSame( '', GudCal_Options::get_api_key() );
+		$this->assertSame( array(), GudCal_Options::get_transient_keys() );
+	}
 }

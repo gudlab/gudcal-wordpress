@@ -195,6 +195,12 @@ abstract class GudCal_Test_Case extends TestCase {
 				return true;
 			}
 		);
+		Functions\when( 'delete_site_transient' )->alias(
+			static function ( $name ) use ( $test ) {
+				unset( $test->transients[ $name ] );
+				return true;
+			}
+		);
 		Functions\when( 'wp_remote_get' )->alias(
 			function ( $url, $args = array() ) {
 				$this->last_remote_get = array(

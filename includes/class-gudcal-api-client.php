@@ -201,16 +201,16 @@ class GudCal_API_Client {
 			return;
 		}
 		$hash = md5( (string) $api_key );
-		delete_transient( 'gudcal_me_' . $hash );
-		delete_transient( 'gudcal_event_types_' . $hash );
-
-		$filters = array( 'upcoming', 'past', 'all', 'cancelled', 'pending' );
-		$limits  = array( 5, 10, 20, 50 );
-		foreach ( $filters as $filter ) {
-			foreach ( $limits as $limit ) {
-				delete_transient( 'gudcal_bookings_' . $filter . '_' . $limit . '_' . $hash );
+		$kept = array();
+		foreach ( GudCal_Options::get_transient_keys() as $key ) {
+			if ( false === strpos( $key, $hash ) ) {
+				$kept[] = $key;
+				continue;
 			}
+			delete_transient( $key );
+			delete_site_transient( $key );
 		}
+		GudCal_Options::set_transient_keys( $kept );
 	}
 
 	/**
@@ -287,6 +287,7 @@ class GudCal_API_Client {
 		}
 
 		set_transient( $cache_key, $data, self::CACHE_TTL );
+		GudCal_Options::remember_transient_key( $cache_key );
 
 		return $data;
 	}

@@ -1,32 +1,34 @@
 # Publishing GudCal to wordpress.org
 
-This file is for Tim. Do **not** submit the plugin until you have walked through Plugin Check on a current WordPress, added screenshots, and confirmed the wordpress.org username in `readme.txt`.
+This file is for Tim. Do **not** submit the plugin until the checklist below is done.
 
 This repository must not be pushed to wordpress.org SVN by CI. There is no SVN publish job on purpose.
 
 ## Licence
 
-Keep the MIT `LICENSE` file in git. For the directory:
+- Plugin header and `readme.txt`: `License: GPLv2 or later`
+- Directory zip: `license.txt` (GNU GPL v2 text). Built by `./bin/build-zip`.
+- GitHub only: MIT `LICENSE` (GPL-compatible). `.distignore` keeps it out of the zip so the uploaded plugin has one licence file.
 
-- Plugin header: `License: GPLv2 or later`
-- `readme.txt`: `License: GPLv2 or later` and `License URI: https://www.gnu.org/licenses/gpl-2.0.html`
+## Pre-submit checklist
 
-MIT is GPL-compatible. wordpress.org needs the GPLv2-or-later header; the MIT file can stay in the GitHub repo. If the plugin review team asks you to ship a `license.txt` that is the GPL text, copy GPL-2.0 into the zip and leave MIT in git, or dual-ship both files.
+Do these on the **zip**, not on a git checkout of this repo.
 
-## Before you submit
-
-1. Set `Contributors:` in `readme.txt` to your wordpress.org username (replace `gudlab` if that is not the account).
-2. Bump `Tested up to` to the current WordPress major.
-3. Add PNG screenshots (`screenshot-1.png` …) matching the Screenshots section. Directory assets (banner, icons) go in SVN `/assets`, not in trunk.
-4. Run Plugin Check on a WordPress 6.3+ site with the plugin folder named `gudcal`:
+1. Set `Contributors:` in `readme.txt` to Tim's wordpress.org username (replace `gudlab` if that is not the account). Confirm the profile exists at `https://profiles.wordpress.org/<username>/`.
+2. Add three PNGs that match the Screenshots section: `screenshot-1.png`, `screenshot-2.png`, `screenshot-3.png` in the plugin root (they must be in the zip; `.distignore` currently excludes the `screenshots/` folder).
+3. Bump `Tested up to` in `readme.txt` to the current WordPress major you have actually run.
+4. Build the zip, then run Plugin Check on **that zip's contents**, not the GitHub folder:
 
    ```sh
+   ./bin/build-zip
+   # unzip dist/gudcal-1.0.0.zip into a folder named gudcal under wp-content/plugins/
    wp plugin install plugin-check --activate
-   wp plugin check gudcal
+   wp plugin check gudcal --slug=gudcal
    ```
 
-   Or rely on the GitHub Actions `plugin-check` job.
-5. Build the zip: `./bin/build-zip`. Upload that zip in the directory submission form the first time.
+   A raw git checkout includes `.gitignore`, tests, `phpcs.xml.dist`, and other hidden/dev files. Plugin Check will fail on those. CI uses the same excludes as the zip; still upload `dist/gudcal-1.0.0.zip`, never the repo tree.
+
+5. Confirm `license.txt` is in the zip and `LICENSE` (MIT) is not.
 
 ## First submission (web, not SVN)
 

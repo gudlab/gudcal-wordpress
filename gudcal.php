@@ -15,9 +15,9 @@
  *
  * @package GudCal
  *
- * This plugin is dual-licensed. The plugin header uses "GPLv2 or later" so the
- * plugin meets wordpress.org directory rules. The repository also includes an
- * MIT licence file; MIT is GPL-compatible. Use either licence, or both.
+ * Distributed under GPLv2 or later (see license.txt). The GitHub repository
+ * also keeps an MIT LICENSE file; MIT is GPL-compatible. The wordpress.org zip
+ * ships license.txt and does not include the MIT file.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

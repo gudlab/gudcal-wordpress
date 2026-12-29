@@ -2,6 +2,7 @@
 .github
 .gitignore
 .distignore
+LICENSE
 .wp-env.json
 .phpunit.result.cache
 .phpunit.cache

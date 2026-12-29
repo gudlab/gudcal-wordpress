@@ -30,6 +30,8 @@ class GudCal_Assets {
 	/**
 	 * Register (do not enqueue) the GudCal embed script.
 	 *
+	 * Strategy is async to match the GudCal embedding docs (script tag uses async).
+	 *
 	 * @return void
 	 */
 	public function register_embed() {
@@ -40,7 +42,7 @@ class GudCal_Assets {
 			GUDCAL_VERSION,
 			array(
 				'in_footer' => true,
-				'strategy'  => 'defer',
+				'strategy'  => 'async',
 			)
 		);
 	}
