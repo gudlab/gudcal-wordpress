@@ -1,0 +1,87 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "gudcal/booking",
+  "version": "1.0.0",
+  "title": "GudCal Booking",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "Embed a GudCal booking calendar, popup, or floating button.",
+  "keywords": [
+    "booking",
+    "calendar",
+    "scheduling",
+    "appointment",
+    "gudcal"
+  ],
+  "textdomain": "gudcal",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": false,
+    "customClassName": true
+  },
+  "attributes": {
+    "username": {
+      "type": "string",
+      "default": ""
+    },
+    "eventSlug": {
+      "type": "string",
+      "default": ""
+    },
+    "mode": {
+      "type": "string",
+      "default": "inline",
+      "enum": [
+        "inline",
+        "popup",
+        "floating"
+      ]
+    },
+    "theme": {
+      "type": "string",
+      "default": "auto",
+      "enum": [
+        "auto",
+        "light",
+        "dark"
+      ]
+    },
+    "brandColor": {
+      "type": "string",
+      "default": ""
+    },
+    "hideDetails": {
+      "type": "boolean",
+      "default": false
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Book a meeting"
+    },
+    "buttonColor": {
+      "type": "string",
+      "default": "#0069FF"
+    },
+    "position": {
+      "type": "string",
+      "default": "bottom-right",
+      "enum": [
+        "bottom-right",
+        "bottom-left",
+        "top-right",
+        "top-left"
+      ]
+    },
+    "height": {
+      "type": "string",
+      "default": "700px"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

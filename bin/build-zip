@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Build an installable plugin zip (folder name: gudcal).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+SLUG="gudcal"
+VERSION="$(grep -E "^\s*\*\s*Version:" gudcal.php | head -n1 | awk '{print $3}')"
+VERSION="${VERSION:-1.0.0}"
+
+if [[ ! -f build/booking/block.json ]]; then
+	if [[ ! -d node_modules ]]; then
+		npm ci
+	fi
+	npm run build
+fi
+
+DIST="$ROOT/dist"
+STAGE="$DIST/$SLUG"
+ZIP="$DIST/${SLUG}-${VERSION}.zip"
+
+rm -rf "$DIST"
+mkdir -p "$STAGE"
+
+if command -v rsync >/dev/null 2>&1; then
+	rsync -a --exclude-from="$ROOT/.distignore" "$ROOT/" "$STAGE/"
+else
+	echo "rsync is required to build the zip." >&2
+	exit 1
+fi
+
+# Drop leftover VCS or env files if rsync copied them.
+rm -rf "$STAGE/.git" "$STAGE/node_modules" "$STAGE/vendor" "$STAGE/dist"
+
+cd "$DIST"
+rm -f "$ZIP"
+zip -r "$(basename "$ZIP")" "$SLUG" -x "*.DS_Store"
+echo "Wrote $ZIP"
