@@ -87,6 +87,7 @@ jobs:
         uses: wordpress/plugin-check-action@v1
         with:
           build-dir: "./"
+          slug: gudcal
           exclude-directories: |
             node_modules
             vendor

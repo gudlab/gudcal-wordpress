@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Loads textdomain and feature classes.
+ * Loads feature classes.
  */
 class GudCal_Plugin {
 
@@ -38,7 +38,6 @@ class GudCal_Plugin {
 	 * Constructor.
 	 */
 	private function __construct() {
-		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_filter( 'plugin_action_links_' . GUDCAL_PLUGIN_BASENAME, array( $this, 'action_links' ) );
 
 		( new GudCal_Assets() )->hooks();
@@ -47,19 +46,6 @@ class GudCal_Plugin {
 		( new GudCal_REST() )->hooks();
 		( new GudCal_Settings() )->hooks();
 		( new GudCal_Dashboard_Widget() )->hooks();
-	}
-
-	/**
-	 * Load translations for non-directory installs. wordpress.org supplies them automatically.
-	 *
-	 * @return void
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain(
-			'gudcal',
-			false,
-			dirname( GUDCAL_PLUGIN_BASENAME ) . '/languages'
-		);
 	}
 
 	/**
